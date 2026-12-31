@@ -1,9 +1,9 @@
 # Skillsets — named sets of skill sources served over MCP by skillsets-mcp.
 #
-# One table per skillset. `sources` are directories or repositories; a relative
-# path resolves against this file's directory, so `./skills` is every skill in
-# this repository. `include` composes skillsets. A consumer installs the whole
-# file with:
+# One table per skillset. `sources` are repositories or directories. Repo-owned
+# skills use this repository's git source so the declaration works from any
+# directory; relative local paths resolve in place only. `include` composes
+# skillsets. A consumer installs the whole file with:
 #
 #   uvx skillsets-mcp install <owner>/<repo>
 #
@@ -17,7 +17,7 @@
 title = "Documentation Skills"
 description = "Agent skills for clear project documentation, READMEs, Mermaid diagrams, and scientific figures."
 sources = [
-  "./skills",
+  "gh:jr2804/documentation-skills",
   # plannotator/write-better also ships asd-ste100; select only the requested
   # skill from the repository's conventional skills/ directory.
   { path = "gh:plannotator/write-better/write-better", ref = "8f0ed399053508e3f4abda0a58b91c5393f9c871" },
@@ -31,10 +31,10 @@ sources = [
 # [skillsets.writing]
 # title = "Writing"
 # description = "The writing skills of Documentation Skills."
-# sources = ["./skills/writing"]
+# sources = ["gh:jr2804/documentation-skills/writing"]
 #
 # [skillsets.coding]
-# sources = ["./skills/coding"]
+# sources = ["gh:jr2804/documentation-skills/coding"]
 #
 # [skillsets.curated]
 # include = ["writing", "coding"]

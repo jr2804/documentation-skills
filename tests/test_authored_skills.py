@@ -33,7 +33,7 @@ def test_documentation_skillset_declares_expected_sources() -> None:
     """The documentation skillset serves local skills plus pinned external packs."""
     data = tomllib.loads(Path("skillsets.toml").read_text(encoding="utf-8"))
     sources = data["skillsets"]["documentation"]["sources"]
-    assert sources[0] == "./skills"
+    assert sources[0] == "gh:jr2804/documentation-skills"
 
     external = {source["path"]: source for source in sources[1:]}
     assert set(external) == {

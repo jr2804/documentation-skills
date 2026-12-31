@@ -70,7 +70,7 @@ them together with external skill repositories:
 title = "Documentation Skills"
 description = "Agent skills for clear project documentation, READMEs, Mermaid diagrams, and scientific figures."
 sources = [
-  "./skills",
+  "gh:jr2804/documentation-skills",
   { path = "gh:plannotator/write-better/write-better", ref = "8f0ed399053508e3f4abda0a58b91c5393f9c871" },
   { path = "gh:plannotator/effective-html", ref = "f285e00857e393b07c3f7bdfddc811161c36d1ec" },
 ]
