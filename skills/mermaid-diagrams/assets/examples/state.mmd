@@ -1,0 +1,9 @@
+stateDiagram-v2
+    [*] --> Idle
+    Idle --> Processing : start_job
+    Processing --> Succeeded : complete
+    Processing --> Failed : error [retries < 3]
+    Failed --> Processing : retry
+    Failed --> DeadLetter : retries >= 3
+    Succeeded --> [*]
+    DeadLetter --> [*]

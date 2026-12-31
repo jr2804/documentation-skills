@@ -1,13 +1,19 @@
 """Validate every authored skill directory in this repository.
 
-The example skill and any hand-authored skills under ``skills/`` are checked
-with the same engine CI and ``mise run skills-validate`` use, so regressions in
-the reference skill are caught without dedicated tests.
+Every hand-authored skill under ``skills/`` is checked with the same engine CI
+and ``mise run skills-validate`` use, so regressions are caught without
+dedicated tests. The skillsets declaration is checked for its expected local
+and pinned external sources.
 """
 
 from __future__ import annotations
 
+import tomllib
+from pathlib import Path
+
 from documentation_skills.skills import discover_skills, format_issues, validate_repository
+
+EXPECTED_SKILLS = {"good-readme", "mermaid-diagrams", "project-docs", "scientific-figures"}
 
 
 def test_repository_validates_cleanly() -> None:
@@ -17,10 +23,25 @@ def test_repository_validates_cleanly() -> None:
     assert not errors, format_issues(errors)
 
 
-def test_example_skill_is_present() -> None:
-    """The example skill ships as the authoring reference."""
-    names = [skill.name for skill in discover_skills()]
-    assert "example" in names, names
+def test_published_skills_are_present() -> None:
+    """The repository publishes its four local skills and no example placeholder."""
+    names = {skill.name for skill in discover_skills()}
+    assert names == EXPECTED_SKILLS, names
+
+
+def test_documentation_skillset_declares_expected_sources() -> None:
+    """The documentation skillset serves local skills plus pinned external packs."""
+    data = tomllib.loads(Path("skillsets.toml").read_text(encoding="utf-8"))
+    sources = data["skillsets"]["documentation"]["sources"]
+    assert sources[0] == "./skills"
+
+    external = {source["path"]: source for source in sources[1:]}
+    assert set(external) == {
+        "gh:plannotator/write-better/write-better",
+        "gh:plannotator/effective-html",
+    }
+    for source in external.values():
+        assert source["ref"], source
 
 
 def test_skills_carry_no_version_metadata() -> None:

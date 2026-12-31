@@ -1,0 +1,26 @@
+erDiagram
+    USER ||--o{ ORDER : places
+    ORDER ||--|{ ORDER_ITEM : contains
+    PRODUCT ||--o{ ORDER_ITEM : includes
+
+    USER {
+        uuid id PK
+        string email UK
+        string name
+    }
+    ORDER {
+        uuid id PK
+        uuid user_id FK
+        decimal total
+    }
+    ORDER_ITEM {
+        uuid id PK
+        uuid order_id FK
+        uuid product_id FK
+        int quantity
+    }
+    PRODUCT {
+        uuid id PK
+        string name
+        decimal price
+    }

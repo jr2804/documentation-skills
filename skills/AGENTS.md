@@ -2,8 +2,8 @@
 
 Every directory here that holds a `SKILL.md` is one published skill:
 `skills/<name>/SKILL.md` plus whatever it needs (`scripts/`, `references/`,
-`assets/`). `skills/example/` is a complete, working reference — copy it for a
-new skill, then rewrite it.
+`assets/`). Start a new skill by copying the closest existing skill, then
+rewrite it.
 
 ## Layout
 
@@ -60,8 +60,9 @@ runs `skillsets-validate`.
 
 ## Workflow
 
-1. Copy the example: `cp -r skills/example skills/<new-name>` — then rewrite
-   its `SKILL.md`, scripts and tests. Never leave two skills sharing a name.
+1. Copy the closest existing skill: `cp -r skills/<nearest> skills/<new-name>`
+   — then rewrite its `SKILL.md`, scripts and tests. Never leave two skills
+   sharing a name.
 2. Write the instructions, then the scripts, then the lean tests.
 3. `mise run skills-validate` — fix every error, prefer zero warnings.
 4. `mise run skills-check` — an independent linter's opinion; fix what it

@@ -13,7 +13,10 @@ tag, newest first, and nothing under `Unreleased` that is already released.
 
 ### Added
 
-- Initial scaffold: skill validator, bundler, lean example skill under
-  `skills/example/`, and the documentation set.
+- Initial scaffold: skill validator, bundler, and the documentation set.
+- Published skills: `good-readme`, `mermaid-diagrams`, `project-docs`, and
+  `scientific-figures`.
+- `documentation` skillset serving the local skills plus pinned external
+  `write-better` and `effective-html` skill repositories over MCP.
 
 [unreleased]: https://github.com/jr2804/documentation-skills/compare

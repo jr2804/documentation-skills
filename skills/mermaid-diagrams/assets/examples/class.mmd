@@ -1,0 +1,12 @@
+classDiagram
+    class LevelMeter {
+        -float sample_rate
+        -FilterState state
+        +process_block(samples) LevelResult
+        +reset() void
+    }
+    class AudioProcessor {
+        <<interface>>
+        +process_block(samples)* LevelResult
+    }
+    AudioProcessor <|.. LevelMeter : implements

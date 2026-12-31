@@ -6,7 +6,8 @@ Agent skills for clear project documentation, READMEs, Mermaid diagrams, and sci
 
 - Published skills live in `skills/<name>/SKILL.md`; `skills/AGENTS.md` is their
   local contract and the child DOX node for that subtree. Start new skills from
-  the reference: `cp -r skills/example skills/<new-name>`, then rewrite it.
+  the closest existing skill: `cp -r skills/<nearest> skills/<new-name>`, then
+  rewrite it.
 - A skill may live in a category directory (`skills/<category>/<name>/`), at
   most three levels below `skills/`. A directory that holds a `SKILL.md` is one
   skill and shadows everything below it, and skill names are unique across the

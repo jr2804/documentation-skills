@@ -1,0 +1,15 @@
+sequenceDiagram
+    autonumber
+    actor User
+    participant App as Web App
+    participant API as API Gateway
+    participant DB as Database
+
+    User->>App: Click Checkout
+    App->>API: POST /orders
+    activate API
+    API->>DB: INSERT order
+    DB-->>API: order_id: 1042
+    API-->>App: 201 Created
+    deactivate API
+    App-->>User: Order Confirmed

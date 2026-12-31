@@ -33,6 +33,51 @@ FAIL_THRESHOLD = 0.3
 BODY_EXCERPT_LIMIT = 1500
 
 
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=None, help="repository root (default: this repository)")
+    parser.add_argument("--strict", action="store_true", help="treat the review band as a failure")
+    parser.add_argument("--show-request", action="store_true", help="print the exact request payload")
+    args = parser.parse_args(argv)
+
+    root = args.root or repository_root()
+    payload = build_request(root)
+    if not payload["questions"]:
+        print("skills-description-check: no skills found")
+        return 0
+    if args.show_request:
+        print(json.dumps(payload, indent=2))
+
+    response = send_request(payload)
+    failures = 0
+    reviews = 0
+    for skill, question_id in zip(
+        [s["name"] for s in payload["state"]["skills"]], payload["questions"], strict=True
+    ):
+        answer = response.get("answers", {}).get(question_id, {})
+        probability = float(answer.get("noul", 0.5))
+        if probability >= PASS_THRESHOLD:
+            verdict = "ok"
+        elif probability <= FAIL_THRESHOLD:
+            verdict = "fail"
+            failures += 1
+        else:
+            verdict = "review"
+            reviews += 1
+        print(f"{skill}: {verdict} ({probability:.2f})")
+
+    failed = failures > 0 or (args.strict and reviews > 0)
+    if failed:
+        print(
+            f"skills-description-check: {failures} fail(s), {reviews} review(s)"
+        )
+        return 1
+    print(
+        f"skills-description-check: ok ({failures} fail(s), {reviews} review(s))"
+    )
+    return 0
+
+
 def build_request(root: Path) -> dict:
     """Assemble the TypeSafe request: one state, one Noul question per skill."""
     skills = []
@@ -110,51 +155,6 @@ def send_request(payload: dict) -> dict:
     except (urllib.error.URLError, OSError, json.JSONDecodeError) as error:
         print(f"skills-description-check: API request failed: {error}", file=sys.stderr)
         raise SystemExit(2) from error
-
-
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", type=Path, default=None, help="repository root (default: this repository)")
-    parser.add_argument("--strict", action="store_true", help="treat the review band as a failure")
-    parser.add_argument("--show-request", action="store_true", help="print the exact request payload")
-    args = parser.parse_args(argv)
-
-    root = args.root or repository_root()
-    payload = build_request(root)
-    if not payload["questions"]:
-        print("skills-description-check: no skills found")
-        return 0
-    if args.show_request:
-        print(json.dumps(payload, indent=2))
-
-    response = send_request(payload)
-    failures = 0
-    reviews = 0
-    for skill, question_id in zip(
-        [s["name"] for s in payload["state"]["skills"]], payload["questions"], strict=True
-    ):
-        answer = response.get("answers", {}).get(question_id, {})
-        probability = float(answer.get("noul", 0.5))
-        if probability >= PASS_THRESHOLD:
-            verdict = "ok"
-        elif probability <= FAIL_THRESHOLD:
-            verdict = "fail"
-            failures += 1
-        else:
-            verdict = "review"
-            reviews += 1
-        print(f"{skill}: {verdict} ({probability:.2f})")
-
-    failed = failures > 0 or (args.strict and reviews > 0)
-    if failed:
-        print(
-            f"skills-description-check: {failures} fail(s), {reviews} review(s)"
-        )
-        return 1
-    print(
-        f"skills-description-check: ok ({failures} fail(s), {reviews} review(s))"
-    )
-    return 0
 
 
 if __name__ == "__main__":

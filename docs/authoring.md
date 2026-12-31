@@ -6,8 +6,8 @@ A skill is one directory under `skills/`. Its `SKILL.md` is the only file an
 agent reads before deciding to use it, so treat it as an interface: a precise
 description, a short body, and everything heavy in files the body links to.
 
-Skills are **hand-authored**, not generated: start from the example and copy
-it, then rewrite. The template never asks you to list your skills in a
+Skills are **hand-authored**, not generated: copy the closest existing skill,
+then rewrite it. The template never asks you to list your skills in a
 questionnaire — adding a skill is a file operation, not a re-render.
 
 ```text
@@ -22,12 +22,12 @@ skills/<name>/
 ## Starting a new skill
 
 ```bash
-cp -r skills/example skills/<your-skill-name>
+cp -r skills/<nearest-skill> skills/<your-skill-name>
 ```
 
-Then rewrite all three parts: the `SKILL.md`, the script (or delete it), and
-the lean test that keeps the script honest. Delete `skills/example/` once real
-skills exist — it is a reference, not a placeholder to ship.
+Then rewrite all three parts: the `SKILL.md`, the scripts (or delete them),
+and the lean tests that keep the scripts honest. The skills under `skills/`
+are the working references — there is no example placeholder to keep alive.
 
 ## Layout: flat or by category
 
@@ -168,8 +168,8 @@ Two skills may ship a test file with the same name: pytest runs in importlib
 mode, so `tests/test_cli.py` can exist in more than one skill.
 
 The repository-level test `tests/test_authored_skills.py` validates every
-skill directory through the same engine CI uses, so the example stays honest
-and new skills are checked without writing dedicated tests first.
+skill directory through the same engine CI uses, so published skills stay
+honest and new skills are checked without writing dedicated tests first.
 
 ## Optional: model-judged description check
 

@@ -1,0 +1,6 @@
+flowchart LR
+    Client["Client App"] --> Gateway["API Gateway"]
+    Gateway --> Auth{"Token Valid?"}
+    Auth -->|Yes| Core["Core Service"]
+    Auth -->|No| Reject["401 Unauthorized"]
+    Core --> DB[("Postgres DB")]
