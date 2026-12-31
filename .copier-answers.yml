@@ -1,0 +1,29 @@
+# Changes here will be overwritten by Copier.
+# Do not edit by hand: run `copier update` instead.
+_commit: 2026.12.3
+_src_path: /projects/copier-skill-project
+author: Jan Reimes
+author_email: github@jan-reimes.de
+auto_setup_mise: false
+auto_sync_uv: skip
+description: Agent skills for clear project documentation, READMEs, Mermaid diagrams,
+  and scientific figures.
+enable_cli: false
+enable_docs: true
+feature_groups: docs,general
+include_format_tasks: true
+include_github_actions: true
+include_lint_tasks: true
+include_mcp_tasks: true
+include_portable_plugin: false
+include_quality_tasks: true
+layout: src
+license: MIT
+package_slug: documentation_skills
+project_slug: documentation-skills
+project_title: Documentation Skills
+python_version: '3.14'
+release_versioning: tag
+repo_url: https://github.com/jr2804/documentation-skills
+skillsets_layout: file
+
