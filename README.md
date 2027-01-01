@@ -63,7 +63,7 @@ npx skills add jr2804/documentation-skills --skill good-readme
 uvx skillsets-mcp install jr2804/documentation-skills
 ```
 
-Release tags pin a version: append `@<tag>` to the repository name. Archives
+Release tags pin a version: `npx skills add <owner>/<repo>@2027.01.0`. Archives
 built by `mise run skills-bundle` land in `dist/` as reviewable release
 artifacts.
 
