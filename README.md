@@ -1,5 +1,9 @@
 # Documentation Skills
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/jr2804/documentation-skills/main/assets/readme/banner.jpg" alt="documentation-skills — agent skills for clear project documentation, READMEs, Mermaid diagrams and scientific figures" width="100%">
+</p>
+
 > Agent skills for clear project documentation, READMEs, Mermaid diagrams, and scientific figures.
 
 <p align="center">
