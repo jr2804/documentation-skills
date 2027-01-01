@@ -2,7 +2,7 @@
 site_name = "Documentation Skills"
 site_description = "Agent skills for clear project documentation, READMEs, Mermaid diagrams, and scientific figures."
 site_author = "Jan Reimes"
-site_url = "https://github.com/jr2804/documentation-skills"
+site_url = "https://jr2804.github.io/documentation-skills/"
 repo_url = "https://github.com/jr2804/documentation-skills"
 repo_name = "documentation-skills"
 copyright = "Copyright &copy; 2026 Jan Reimes"

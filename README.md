@@ -194,7 +194,7 @@ documentation-skills/
 │   └── scientific-figures/     # SKILL.md + references/, scripts/, assets/
 ├── scripts/                    # validate_skills.py, bundle_skills.py, description_check.py
 ├── docs/                       # Zensical documentation
-├── src/documentation_skills/     # repository tooling package
+├── src/documentation_skills/   # repository tooling package
 ├── tests/
 ├── .config/mise/               # task definitions
 ├── .config/skillsets/conf.d/   # dev-feature skillsets served over MCP

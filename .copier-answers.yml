@@ -1,7 +1,7 @@
 # Changes here will be overwritten by Copier.
 # Do not edit by hand: run `copier update` instead.
-_commit: 2026.12.3
-_src_path: /projects/copier-skill-project
+_commit: 76218bdafa0b71a3dc1df628d5169279597168ab
+_src_path: https://github.com/jr2804/copier-skill-project.git
 author: Jan Reimes
 author_email: github@jan-reimes.de
 auto_setup_mise: false
