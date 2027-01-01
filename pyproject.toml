@@ -41,6 +41,8 @@ build-backend = "hatchling.build"
 source = "uv-dynamic-versioning"
 
 [tool.uv-dynamic-versioning]
+# Calendar tags (2027.01.0) are not dunamai's default shape.
+pattern = '^(?P<base>\d+(\.\d+)*)'
 fallback-version = "0.0.0"
 
 [tool.pytest.ini_options]
