@@ -83,7 +83,10 @@ def iter_skill_files(directory: Path) -> list[Path]:
     reproducible. Caches and OS noise are skipped.
     """
     files: list[Path] = []
-    for path in sorted(directory.rglob("*")):
+    for path in sorted(
+        directory.rglob("*"),
+        key=lambda p: p.relative_to(directory).as_posix(),
+    ):
         if not path.is_file():
             continue
         relative = path.relative_to(directory)
