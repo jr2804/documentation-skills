@@ -29,7 +29,6 @@ Kept compact — agents hallucinate less when they know where definitions live.
 | Pre-commit config      | `.pre-commit-config.yaml`                                       | Hook list                                       |
 | MCP server config      | `.config/mise/conf.d/mcp.toml`                                  | `[tasks.add-mcp-servers]`, tool list            |
 | Dev-feature manifest   | `.config/mise/data/dev-features.csv`                             | `enabled,category,tool,tool_value,mcp_command,mcp_name` |
-| Dev-feature installer  | `.config/mise/scripts/install_dev_features.py`                  | `add_mcp_servers`, `AGENT_MCP_CONFIGS`, `present_mcp_names` |
 | Skillset files         | `.config/skillsets/conf.d/<group>.toml`                          | `[skillsets.<group>]` with `sources`            |
 
 ## Naming conventions
