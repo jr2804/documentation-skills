@@ -7,7 +7,7 @@
 > Agent skills for clear project documentation, READMEs, Mermaid diagrams, and scientific figures.
 
 <p align="center">
-  <a href="#"><img alt="Python 3.14+" src="https://img.shields.io/badge/python-3.14%2B-3776ab?logo=python"></a>
+  <a href="https://github.com/jr2804/documentation-skills/blob/main/pyproject.toml"><img alt="Python 3.14+" src="https://img.shields.io/badge/python-3.14%2B-3776ab?logo=python"></a>
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-green.svg"></a>
   <a href="https://github.com/jr2804/documentation-skills/actions"><img alt="CI" src="https://github.com/jr2804/documentation-skills/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://skills.sh/b/jr2804/documentation-skills"><img alt="skills.sh" src="https://skills.sh/b/jr2804/documentation-skills"></a>
@@ -15,13 +15,18 @@
 
 ---
 
+**Contents:** [Requirements](#requirements) · [Skills](#skills) · [Install](#install) · [Quick Start](#quick-start) · [Usage](#usage)
+· [Authoring](#authoring) · [Skillsets](#skillsets) · [Tasks](#tasks) · [Dev features](#dev-features) · [Project Structure](#project-structure)
+· [Tech Stack](#tech-stack) · [Contributing](#contributing) · [Limitations](#limitations) · [License](#license)
+
 ## Requirements
 
 - [uv](https://docs.astral.sh/uv/) and [mise](https://mise.jdx.dev/) are
-  **mandatory**. There is no `requirements.txt` fallback: the repository is
-  locked with `uv`, and skill scripts carry PEP 723 inline metadata and run
-  through `uv run`.
+  **mandatory** for repository development. There is no `requirements.txt`
+  fallback: the repository is locked with `uv`, and skill scripts carry PEP 723
+  inline metadata and run through `uv run`.
 - Python 3.14+ for the repository tooling.
+- Node.js for the `npx skills` install channel.
 
 ## Skills
 
@@ -72,10 +77,25 @@ artifacts.
 ```bash
 git clone https://github.com/jr2804/documentation-skills.git
 cd documentation-skills
-mise dev              # install Python dependencies (uv sync --dev)
+mise dev              # install dev dependencies and tools
 mise run skills-validate
 mise test
 ```
+
+`mise run skills-validate` ends with `skills-validate: ok (0 warning(s))`.
+
+## Usage
+
+Install a skill, then ask your agent to apply it to a concrete task:
+
+```text
+Use the good-readme skill to audit README.md and fix source-grounded drift.
+```
+
+The agent loads the skill and checks the target against the repository source.
+For MCP clients, `uvx skillsets-mcp install jr2804/documentation-skills` writes
+the `documentation` skillset to `~/.config/skillsets/conf.d/`; see
+[Skillsets](#skillsets) for how sources resolve.
 
 ## Authoring
 
@@ -165,9 +185,13 @@ dependency and requires Python 3.14+. Details:
 | `mise run skillsets-sync` | fetch git sources into the skillsets-mcp cache |
 | `mise run skillsets-check` | resolve every skillset with `skillsets-mcp` (reads its cache, never the network) |
 | `mise run skillsets-verify` | sync git sources then resolve every skillset (network; release check) |
-| `mise lint` | ruff + ty + codespell |
-| `mise format` | ruff format + import sorting |
-| `mise all` | test + lint + format + docs in one pass |
+| `mise lint` | `ruff` check and safe fixes |
+| `mise typecheck` | `ty` static type check |
+| `mise spell` | `codespell` spell check |
+| `mise format` | `ruff format`, import sorting, and `pyreorder` |
+| `mise format-md` | `rumdl` Markdown lint and format |
+| `mise all` | skill validation, tests, lint, spell, formatting, Markdown lint, and docs build |
+| `mise docs` | build the Zensical documentation |
 | `mise docs-serve` | live documentation preview |
 
 ## Dev features
@@ -192,7 +216,7 @@ documentation-skills/
 │   ├── mermaid-diagrams/       # SKILL.md + references/, scripts/, assets/
 │   ├── project-docs/           # SKILL.md + references/
 │   └── scientific-figures/     # SKILL.md + references/, scripts/, assets/
-├── scripts/                    # validate_skills.py, bundle_skills.py, description_check.py
+├── scripts/                    # validator, bundler, description check, credits generator
 ├── docs/                       # Zensical documentation
 ├── src/documentation_skills/   # repository tooling package
 ├── tests/
@@ -220,6 +244,23 @@ documentation-skills/
 | Versioning | [uv-dynamic-versioning](https://github.com/ninoseki/uv-dynamic-versioning) | git tag based versions |
 | Hooks | [pre-commit](https://pre-commit.com/) | automated quality gate |
 | CI/CD | GitHub Actions | test matrix + releases |
+
+## Contributing
+
+See [`docs/contributing.md`](docs/contributing.md) for development setup, test
+and quality commands, and pull request steps. Report bugs and feature requests
+on the [issue tracker](https://github.com/jr2804/documentation-skills/issues),
+and follow the project [Code of Conduct](docs/code_of_conduct.md).
+
+## Limitations
+
+- This repository publishes agent skills and repository tooling, not a runtime
+  library; skills must stay portable and cannot import `documentation_skills`.
+- External skillset sources (`write-better`, `effective-html`) are resolved by
+  `skillsets-mcp` only. They are not validated, bundled, or visible to portable
+  installers; vendor them under `skills/` if another channel needs them.
+- Local skill tests under `skills/*/tests/` run in this repository only and are
+  excluded from release archives.
 
 ## License
 

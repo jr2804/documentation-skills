@@ -2,7 +2,9 @@
 title: Contributing
 ---
 
-Contributions are welcome! Here's how you can help.
+Contributions are welcome. Follow these steps to set up the project, run the
+checks, and open a pull request. Participants must follow the
+[Code of Conduct](code_of_conduct.md).
 
 ## Development Setup
 
@@ -31,10 +33,10 @@ mise test          # pytest with coverage
 
 ```bash
 # The single command a contributor should run before opening a PR:
-mise all           # runs test, lint, spell, format, format-md, docs
+mise all           # skill validation, tests, lint, spell, formatting, Markdown lint, docs
 
 # Individual steps (use these while iterating):
-mise lint          # ruff check --fix
+mise lint          # ruff check --fix --unsafe-fixes
 mise spell         # codespell
 mise typecheck     # static type check (ty)
 mise format        # ruff format + ruff check --select I + pyreorder run

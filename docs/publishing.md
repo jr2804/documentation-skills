@@ -27,7 +27,7 @@ from them, and `skills-bundle` puts that version in the archive names. Skills
 carry no version fields of their own — the tag is the single source of truth.
 
 ```bash
-git tag v0.1.0
+git tag 2027.01.0
 git push --tags
 ```
 

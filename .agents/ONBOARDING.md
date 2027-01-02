@@ -10,11 +10,11 @@ Agent skills for clear project documentation, READMEs, Mermaid diagrams, and sci
 ## Quick start
 
 ```bash
-mise dev        # install dependencies (uv sync --dev)
+mise dev        # install dependencies and tools
 mise test       # run pytest with coverage
-mise lint       # ruff + ty + codespell
+mise lint       # ruff check
 mise format     # ruff format + isort + pyreorder
-mise all        # test + lint + format in one pass
+mise all        # skill validation, tests, lint, spell, formatting, Markdown lint, docs
 ```
 
 ## Entry points (read these first)

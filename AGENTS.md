@@ -133,7 +133,7 @@ Top-level boundaries in this project:
 - `src/documentation_skills/` (primary package code)
 - `skills/` (published skills; child contract `skills/AGENTS.md`)
 - `tests/` (test suite)
-- `docs/` (documentation)
+- `docs/` (documentation; child contract `docs/AGENTS.md`)
 - `.config/mise/` (task/tooling configuration)
 - `.config/mise/conf.d/` (dev-feature MCP task fragments)
 - `.config/skillsets/conf.d/` (dev-feature skillsets served via skillsets-mcp)
